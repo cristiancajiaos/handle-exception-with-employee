@@ -67,13 +67,13 @@ public class EmployeeController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<EmployeeDTO> deleteEmployee(@PathVariable Long id) {
+  public ResponseEntity<String> deleteEmployee(@PathVariable Long id) {
     try {
       EmployeeDTO deletedEmployee = employeeService.deleteEmployee(id);
-      return ResponseEntity.ok(deletedEmployee);
+      return new ResponseEntity<String>("Empleado eliminado exitosamente", HttpStatus.OK);
     } catch (Exception e) {
       System.err.println("Error: " + e);
-      return ResponseEntity.notFound().build();
+      return new ResponseEntity<String>(e.toString(), HttpStatus.BAD_REQUEST);
     }
   }
 }
