@@ -4,6 +4,8 @@ import com.example.handleexceptionwithemployee.entity.Employee;
 import com.example.handleexceptionwithemployee.record.EmployeeDTO;
 import com.example.handleexceptionwithemployee.repository.EmployeeRepository;
 import com.example.handleexceptionwithemployee.serviceimpl.EmployeeServiceImpl;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +25,10 @@ public class EmployeeService implements EmployeeServiceImpl {
     Employee employee = convertToEntity(employeeDTO);
     Employee savedEmployee = employeeRepository.save(employee);
     return convertToDTO(savedEmployee);
+  }
+
+  public List<EmployeeDTO> getAllEmployees() {
+    return employeeRepository.findAll().stream().map(this::convertToDTO).collect(Collectors.toList());
   }
 
   private Employee convertToEntity(EmployeeDTO employeeDTO) {
