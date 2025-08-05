@@ -4,7 +4,9 @@ import com.example.handleexceptionwithemployee.record.EmployeeDTO;
 import com.example.handleexceptionwithemployee.service.EmployeeService;
 import java.util.List;
 import java.util.Optional;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,8 +44,13 @@ public class EmployeeController {
   }
 
   @PostMapping
-  public EmployeeDTO createEmployee(@RequestBody EmployeeDTO employeeDTO) {
-    return employeeService.createEmployee(employeeDTO);
+  public ResponseEntity<String> createEmployee(@RequestBody EmployeeDTO employeeDTO) {
+    try {
+      EmployeeDTO createdEmployee = employeeService.createEmployee(employeeDTO);
+      return new ResponseEntity<String>("Empleado creado exitosamente", HttpStatus.CREATED);
+    } catch (Exception e) {
+      return new ResponseEntity<String>(e.toString(), HttpStatus.BAD_REQUEST);
+    }
   }
 
   @PutMapping("/{id}")
