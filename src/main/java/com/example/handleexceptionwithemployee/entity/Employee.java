@@ -9,6 +9,8 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Table(name = "employees")
@@ -32,6 +34,12 @@ public class Employee {
   @Pattern(regexp = "^\\d{10}$", message = "El número ingresado debe ser de largo de 10 dígitos")
   @NotNull(message = "El número de teléfono no puede estar en blanco")
   private String phoneNumber;
+
+  @CreationTimestamp
+  private String created;
+
+  @UpdateTimestamp
+  private String updated;
 
   public Employee() {
   }
@@ -73,5 +81,21 @@ public class Employee {
 
   public void setPhoneNumber(String phoneNumber) {
     this.phoneNumber = phoneNumber;
+  }
+
+  public String getCreated() {
+    return created;
+  }
+
+  public void setCreated(String created) {
+    this.created = created;
+  }
+
+  public String getUpdated() {
+    return updated;
+  }
+
+  public void setUpdated(String updated) {
+    this.updated = updated;
   }
 }
