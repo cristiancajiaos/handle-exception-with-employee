@@ -12,6 +12,8 @@ public interface EmployeeServiceImpl {
 
   Optional<EmployeeDTO> getEmployeeById(Long id);
 
+  EmployeeDTO updateEmployee(Long id, EmployeeDTO employeeDTO);
+
   EmployeeDTO deleteEmployee(Long id);
 
 }

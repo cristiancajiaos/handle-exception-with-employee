@@ -28,12 +28,24 @@ public class EmployeeService implements EmployeeServiceImpl {
     return convertToDTO(savedEmployee);
   }
 
+  @Override
   public List<EmployeeDTO> getAllEmployees() {
     return employeeRepository.findAll().stream().map(this::convertToDTO).collect(Collectors.toList());
   }
 
+  @Override
   public Optional<EmployeeDTO> getEmployeeById(Long id) {
     return employeeRepository.findById(id).map(this::convertToDTO);
+  }
+
+  @Override
+  public EmployeeDTO updateEmployee(Long id, EmployeeDTO employeeDTO) {
+    Employee foundEmployee = employeeRepository.findById(id).orElseThrow();
+    foundEmployee.setEmployeeName(employeeDTO.employeeName());
+    foundEmployee.setEmail(employeeDTO.email());
+    foundEmployee.setPhoneNumber(employeeDTO.phoneNumber());
+    Employee updatedEmployee = employeeRepository.save(foundEmployee);
+    return convertToDTO(updatedEmployee);
   }
 
   @Override
