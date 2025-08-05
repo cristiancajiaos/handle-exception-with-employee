@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.graphql.GraphQlProperties.Http;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -49,18 +50,19 @@ public class EmployeeController {
       EmployeeDTO createdEmployee = employeeService.createEmployee(employeeDTO);
       return new ResponseEntity<String>("Empleado creado exitosamente", HttpStatus.CREATED);
     } catch (Exception e) {
+      System.err.println("Error: " + e);
       return new ResponseEntity<String>(e.toString(), HttpStatus.BAD_REQUEST);
     }
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<EmployeeDTO> updateEmployee(@PathVariable Long id, @RequestBody EmployeeDTO employeeDTO) {
+  public ResponseEntity<String> updateEmployee(@PathVariable Long id, @RequestBody EmployeeDTO employeeDTO) {
     try {
       EmployeeDTO updatedEmployee = employeeService.updateEmployee(id, employeeDTO);
-      return ResponseEntity.ok(updatedEmployee);
+      return new ResponseEntity<String>("Empleado editado exitosamente", HttpStatus.OK);
     } catch (Exception e) {
       System.err.println("Error: " + e);
-      return ResponseEntity.notFound().build();
+      return new ResponseEntity<String>(e.toString(), HttpStatus.BAD_REQUEST);
     }
   }
 
