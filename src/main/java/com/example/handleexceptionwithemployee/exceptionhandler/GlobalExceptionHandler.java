@@ -2,7 +2,9 @@ package com.example.handleexceptionwithemployee.exceptionhandler;
 
 import com.example.handleexceptionwithemployee.exception.ResourceNotFound;
 import com.example.handleexceptionwithemployee.response.Response;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +28,8 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(ResourceNotFound.class)
   public ResponseEntity<Response> handleResourceNotFound(ResourceNotFound ex) {
-    Response response = new Response(ex.getMessage(), false);
+    List<Object> employees = new ArrayList<>();
+    Response response = new Response(ex.getMessage(), employees, false);
     return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
   }
 
