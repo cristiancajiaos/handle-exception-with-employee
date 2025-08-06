@@ -46,9 +46,17 @@ public class EmployeeController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<EmployeeDTO> getEmployeeById(@PathVariable Long id) {
-    Optional<EmployeeDTO> employee = employeeService.getEmployeeById(id);
-    return employee.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+  public ResponseEntity<Response> getEmployeeById(@PathVariable Long id) {
+    List<Object> employees = new ArrayList<>();
+    try {
+      Optional<EmployeeDTO> employee = Optional.of(
+          employeeService.getEmployeeById(id).orElseThrow());
+      employees.add(employee);
+      return new ResponseEntity<>(new Response("Empleado encontrado exitosamente", employees, Boolean.TRUE), HttpStatus.OK);
+    } catch (Exception ex) {
+      System.err.println("Error: " + ex);
+      return new ResponseEntity<>(new Response(ex.getMessage(), employees, Boolean.FALSE), HttpStatus.NOT_FOUND);
+    }
   }
 
   @PostMapping
