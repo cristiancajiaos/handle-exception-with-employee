@@ -86,13 +86,15 @@ public class EmployeeController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<EmployeeDTO> deleteEmployee(@PathVariable Long id) {
+  public ResponseEntity<Response> deleteEmployee(@PathVariable Long id) {
+    List<Object> employees = new ArrayList<>();
     try {
       EmployeeDTO deletedEmployee = employeeService.deleteEmployee(id);
-      return ResponseEntity.ok(deletedEmployee);
-    } catch (Exception e) {
-      System.err.println("Error: " + e);
-      return ResponseEntity.notFound().build();
+      employees.add(deletedEmployee);
+      return new ResponseEntity<>(new Response("Empleado eliminado exitosamente", employees, Boolean.TRUE), HttpStatus.OK);
+    } catch (Exception ex) {
+      System.err.println("Error: " + ex);
+      return new ResponseEntity<>(new Response(ex.getMessage(), employees, Boolean.FALSE), HttpStatus.NOT_FOUND);
     }
   }
 }
