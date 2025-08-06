@@ -73,13 +73,15 @@ public class EmployeeController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<EmployeeDTO> updateEmployee(@PathVariable Long id, @RequestBody EmployeeDTO employeeDTO) {
+  public ResponseEntity<Response> updateEmployee(@PathVariable Long id, @RequestBody EmployeeDTO employeeDTO) {
+    List<Object> employees = new ArrayList<>();
     try {
       EmployeeDTO updatedEmployee = employeeService.updateEmployee(id, employeeDTO);
-      return ResponseEntity.ok(updatedEmployee);
-    } catch (Exception e) {
-      System.err.println("Error: " + e);
-      return ResponseEntity.notFound().build();
+      employees.add(updatedEmployee);
+      return new ResponseEntity<>(new Response("Empleado editado exitosamente", employees, Boolean.TRUE), HttpStatus.OK);
+    } catch (Exception ex) {
+      System.err.println("Error: " + ex);
+      return new ResponseEntity<>(new Response(ex.getMessage(), employees, Boolean.FALSE), HttpStatus.BAD_REQUEST);
     }
   }
 
