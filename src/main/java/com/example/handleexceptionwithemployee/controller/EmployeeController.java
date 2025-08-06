@@ -1,10 +1,14 @@
 package com.example.handleexceptionwithemployee.controller;
 
 import com.example.handleexceptionwithemployee.record.EmployeeDTO;
+import com.example.handleexceptionwithemployee.response.Response;
 import com.example.handleexceptionwithemployee.service.EmployeeService;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,8 +35,14 @@ public class EmployeeController {
   }
 
   @GetMapping
-  public List<EmployeeDTO> getAllEmployees() {
-    return employeeService.getAllEmployees();
+  public ResponseEntity<Response> getAllEmployees() {
+    List<Object> allEmployees = new ArrayList<>();
+    try {
+      allEmployees = Collections.singletonList(employeeService.getAllEmployees());
+      return new ResponseEntity<>(new Response("Employees", allEmployees, Boolean.TRUE), HttpStatus.OK);
+    } catch (Exception ex) {
+      return new ResponseEntity<>(new Response(ex.getMessage(), allEmployees, Boolean.FALSE), HttpStatus.BAD_REQUEST);
+    }
   }
 
   @GetMapping("/{id}")
@@ -42,8 +52,16 @@ public class EmployeeController {
   }
 
   @PostMapping
-  public EmployeeDTO createEmployee(@RequestBody EmployeeDTO employeeDTO) {
-    return employeeService.createEmployee(employeeDTO);
+  public ResponseEntity<Response> createEmployee(@RequestBody EmployeeDTO employeeDTO) {
+    List<Object> employees = new ArrayList<>();
+    try {
+      EmployeeDTO createdEmployee = employeeService.createEmployee(employeeDTO);
+      employees.add(createdEmployee);
+      return new ResponseEntity<>(new Response("Empleado añadido exitosamente", employees, Boolean.TRUE),
+          HttpStatus.CREATED);
+    } catch (Exception ex) {
+      return new ResponseEntity<>(new Response(ex.getMessage(), employees, Boolean.FALSE), HttpStatus.BAD_REQUEST);
+    }
   }
 
   @PutMapping("/{id}")
